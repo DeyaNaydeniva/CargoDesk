@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { coursesApi, customersApi, driversApi, vehiclesApi } from '../services/api'
 import { Plus, X } from 'lucide-react'
+import CourseDetailModal from '../components/CourseDetailModal'
 
 export default function CoursesPage() {
   const [courses, setCourses] = useState([])
   const [loading, setLoading] = useState(true)
   const [showModal, setShowModal] = useState(false)
+  const [detailId, setDetailId] = useState(null)
   const [customers, setCustomers] = useState([])
   const [drivers, setDrivers] = useState([])
   const [vehicles, setVehicles] = useState([])
@@ -50,7 +52,7 @@ export default function CoursesPage() {
         cargo_description: '', loading_address: '',
         loading_date: '', unloading_address: '', price: ''
       })
-    } catch (err) {
+    } catch {
       alert('Грешка при създаване')
     } finally {
       setSaving(false)
@@ -99,7 +101,10 @@ export default function CoursesPage() {
           </thead>
           <tbody>
             {courses.map(course => (
-              <tr key={course.id} style={{ borderBottom: '1px solid var(--border)' }}>
+              <tr key={course.id} onClick={() => setDetailId(course.id)}
+                style={{ borderBottom: '1px solid var(--border)', cursor: 'pointer' }}
+                onMouseEnter={e => e.currentTarget.style.background = 'var(--surface)'}
+                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
                 <td style={td}>{course.number}</td>
                 <td style={td}>{course.customer_name}</td>
                 <td style={td}>{course.driver_name}</td>
@@ -215,6 +220,15 @@ export default function CoursesPage() {
             </form>
           </div>
         </div>
+      )}
+
+      {/* Course detail / workflow */}
+      {detailId && (
+        <CourseDetailModal
+          courseId={detailId}
+          onClose={() => setDetailId(null)}
+          onChanged={loadCourses}
+        />
       )}
     </div>
   )

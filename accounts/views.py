@@ -1,11 +1,12 @@
-from rest_framework import viewsets, permissions
-from .models import Driver
-from .serializers import DriverSerializer
+from rest_framework import generics, permissions
+from rest_framework.response import Response
+from .models import User
+from .serializers import UserSerializer
 
 
-class DriverViewSet(viewsets.ModelViewSet):
-    serializer_class = DriverSerializer
+class MeView(generics.RetrieveAPIView):
+    serializer_class = UserSerializer
     permission_classes = [permissions.IsAuthenticated]
 
-    def get_queryset(self):
-        return Driver.objects.filter(is_active=True)
+    def get_object(self):
+        return self.request.user

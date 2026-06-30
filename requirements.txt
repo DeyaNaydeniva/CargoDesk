@@ -4,4 +4,11 @@ django-cors-headers==4.9.0
 djangorestframework==3.17.1
 djangorestframework_simplejwt==5.5.1
 PyJWT==2.12.1
+reportlab==5.0.0
+pillow==12.2.0
 sqlparse==0.5.5
+whitenoise==6.8.2
+python-dotenv==1.0.1
+gunicorn==23.0.0
+# За PostgreSQL в production (задай DATABASE_URL), разкоментирай:
+# psycopg[binary]==3.2.3

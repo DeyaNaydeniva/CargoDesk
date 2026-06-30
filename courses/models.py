@@ -86,19 +86,23 @@ class Course(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.number:
-            from django.utils import timezone
-            year = timezone.now().year
-            last = Course.objects.filter(
-                number__startswith=str(year)
-            ).order_by('-number').first()
-            if last:
-                try:
-                    seq = int(last.number.split('-')[1]) + 1
-                except (IndexError, ValueError):
-                    seq = 1
-            else:
-                seq = 1
-            self.number = f'{year}-{seq:04d}'
+            self.number = self._next_number()
         super().save(*args, **kwargs)
 
-        
+    @staticmethod
+    def _next_number():
+        """Връща следващия номер `YYYY-NNNN`, гап-фрий за текущата година.
+
+        Разглежда само номера в строгия формат `YYYY-<число>`, за да не се
+        повлияе от ръчни/демо номера (напр. `2026-DEMO01`)."""
+        from django.utils import timezone
+        year = timezone.now().year
+        prefix = f'{year}-'
+        max_seq = 0
+        for number in Course.objects.filter(
+            number__startswith=prefix
+        ).values_list('number', flat=True):
+            suffix = number[len(prefix):]
+            if suffix.isdigit():
+                max_seq = max(max_seq, int(suffix))
+        return f'{year}-{max_seq + 1:04d}'

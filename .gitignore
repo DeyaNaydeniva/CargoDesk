@@ -1,5 +1,12 @@
 node_modules/
 venv/
+.venv/
 *.pyc
 __pycache__/
 db.sqlite3
+.env
+media/
+staticfiles/
+dist/
+*.log
+.DS_Store

@@ -5,6 +5,9 @@ import LoginPage from './pages/LoginPage'
 import DashboardPage from './pages/DashboardPage'
 import CoursesPage from './pages/CoursesPage'
 import DriversPage from './pages/DriversPage'
+import CustomersPage from './pages/CustomersPage'
+import VehiclesPage from './pages/VehiclesPage'
+import InvoicesPage from './pages/InvoicesPage'
 import Layout from './components/Layout'
 
 const queryClient = new QueryClient()
@@ -26,6 +29,9 @@ function App() {
             <Route index element={<DashboardPage />} />
             <Route path="courses" element={<CoursesPage />} />
             <Route path="drivers" element={<DriversPage />} />
+            <Route path="customers" element={<CustomersPage />} />
+            <Route path="vehicles" element={<VehiclesPage />} />
+            <Route path="invoices" element={<InvoicesPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

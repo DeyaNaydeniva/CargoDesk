@@ -1,14 +1,10 @@
 from rest_framework import serializers
-from .models import Driver
+from .models import User
 
 
-class DriverSerializer(serializers.ModelSerializer):
-    full_name = serializers.SerializerMethodField()
+class UserSerializer(serializers.ModelSerializer):
+    role_display = serializers.CharField(source='get_role_display', read_only=True)
 
     class Meta:
-        model = Driver
-        fields = ['id', 'first_name', 'last_name', 'full_name',
-                  'phone', 'email', 'is_active']
-
-    def get_full_name(self, obj):
-        return f'{obj.first_name} {obj.last_name}'
+        model = User
+        fields = ['id', 'username', 'first_name', 'last_name', 'email', 'role', 'role_display', 'phone']

@@ -1,5 +1,5 @@
 import { Outlet, NavLink, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Truck, Users, Building2, LogOut } from 'lucide-react'
+import { LayoutDashboard, Truck, Users, Building2, FileText, Container, LogOut } from 'lucide-react'
 
 export default function Layout() {
   const navigate = useNavigate()
@@ -47,8 +47,12 @@ export default function Layout() {
             Клиенти
           </NavLink>
           <NavLink to="/vehicles" style={navStyle}>
-            <Truck size={18} />
+            <Container size={18} />
             Превозни средства
+          </NavLink>
+          <NavLink to="/invoices" style={navStyle}>
+            <FileText size={18} />
+            Фактури
           </NavLink>
         </nav>
 
